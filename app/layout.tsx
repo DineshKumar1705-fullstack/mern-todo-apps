@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import {GoogleOAuthProvider} from '@react-oauth/google';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +27,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <GoogleOAuthProvider clientId="198303287741-dfd9nsl3k9luj2od0boj7ukoqdh9fs57.apps.googleusercontent.com">
+             {children}
+      </GoogleOAuthProvider>
       </body>
     </html>
   );
